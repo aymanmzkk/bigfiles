@@ -25,18 +25,23 @@ def find_files(root):
                 continue
 
 
-def largest(root, count=10):
-    return sorted(find_files(root), key=lambda f: (-f[0], f[1]))[:count]
+def largest(root, count=10, ext=None):
+    files = find_files(root)
+    if ext:
+        suffix = "." + ext.lower().lstrip(".")
+        files = (f for f in files if f[1].lower().endswith(suffix))
+    return sorted(files, key=lambda f: (-f[0], f[1]))[:count]
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", nargs="?", default=".")
     parser.add_argument("-n", "--count", type=int, default=10)
+    parser.add_argument("-e", "--ext", help="only list files with this extension")
     args = parser.parse_args(argv)
     if not os.path.isdir(args.folder):
         parser.error(f"not a folder: {args.folder}")
-    for size, path in largest(args.folder, args.count):
+    for size, path in largest(args.folder, args.count, args.ext):
         print(f"{human_size(size):>10}  {path}")
     return 0
 
