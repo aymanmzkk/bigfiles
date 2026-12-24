@@ -34,6 +34,8 @@ def main(argv=None):
     parser.add_argument("folder", nargs="?", default=".")
     parser.add_argument("-n", "--count", type=int, default=10)
     args = parser.parse_args(argv)
+    if not os.path.isdir(args.folder):
+        parser.error(f"not a folder: {args.folder}")
     for size, path in largest(args.folder, args.count):
         print(f"{human_size(size):>10}  {path}")
     return 0

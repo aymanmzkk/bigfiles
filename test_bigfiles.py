@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import tempfile
 import unittest
@@ -26,6 +28,12 @@ class BigFilesTest(unittest.TestCase):
     def test_human_size(self):
         self.assertEqual(bigfiles.human_size(10), "10 B")
         self.assertEqual(bigfiles.human_size(1536), "1.5 KB")
+
+    def test_missing_folder_is_an_error(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as caught:
+                bigfiles.main([os.path.join(self.root, "missing")])
+        self.assertEqual(caught.exception.code, 2)
 
 
 if __name__ == "__main__":
