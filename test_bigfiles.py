@@ -25,6 +25,11 @@ class BigFilesTest(unittest.TestCase):
     def test_count(self):
         self.assertEqual(self.names(bigfiles.largest(self.root, 1)), ["b.log"])
 
+    def test_extension_filter(self):
+        for ext in ("txt", ".TXT"):
+            files = bigfiles.largest(self.root, ext=ext)
+            self.assertEqual(self.names(files), ["c.txt", "a.txt"])
+
     def test_human_size(self):
         self.assertEqual(bigfiles.human_size(10), "10 B")
         self.assertEqual(bigfiles.human_size(1536), "1.5 KB")
